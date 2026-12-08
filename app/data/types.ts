@@ -88,6 +88,29 @@ export type Language = {
   note?: string;
 };
 
+export type Signatory = {
+  name: string;
+  /** Cargo de quien firma, tal como aparece en el documento. */
+  role: string;
+};
+
+export type Recognition = {
+  slug: string;
+  /** Organización que emite el reconocimiento. */
+  organization: string;
+  /** Qué es el documento, ej: "Carta de reconocimiento". */
+  title: string;
+  issuedAt: IsoDate;
+  /** Cita textual destacada del documento, sin comillas. */
+  quote: string;
+  /** Por qué se otorgó, en una o dos frases. */
+  description?: string;
+  /** Quiénes firman el documento. */
+  signatories?: Signatory[];
+  /** Ruta de la imagen del documento en `public`, si se decide publicarlo. */
+  image?: string;
+};
+
 export type ContactLink = {
   label: string;
   href: string;

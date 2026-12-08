@@ -1,5 +1,6 @@
 import { experience } from "./experience";
 import { languages } from "./languages";
+import { recognitions } from "./recognitions";
 
 /**
  * Identificadores de las secciones de la página.
@@ -11,6 +12,7 @@ export const SECTION = {
   hero: "inicio",
   about: "about",
   experience: "experience",
+  recognitions: "recognitions",
   skills: "skills",
   projects: "projects",
   certificates: "certificates",
@@ -27,12 +29,16 @@ export type NavLink = {
 
 /**
  * Enlaces del menú principal. Las secciones que dependen de datos aún vacíos
- * (experiencia, idiomas) se omiten para no enlazar a un bloque inexistente.
+ * (experiencia, reconocimientos, idiomas) se omiten para no enlazar a un
+ * bloque inexistente.
  */
 export const navLinks: NavLink[] = [
   { id: SECTION.about, label: "Sobre mí" },
   ...(experience.length > 0
     ? [{ id: SECTION.experience, label: "Experiencia" }]
+    : []),
+  ...(recognitions.length > 0
+    ? [{ id: SECTION.recognitions, label: "Reconocimientos" }]
     : []),
   { id: SECTION.skills, label: "Stack" },
   { id: SECTION.projects, label: "Proyectos" },

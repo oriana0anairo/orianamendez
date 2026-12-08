@@ -34,6 +34,7 @@ app/
 │   ├── experience.ts    Experiencia laboral
 │   ├── skills.ts        Stack técnico
 │   ├── certificates.ts  Certificados
+│   ├── recognitions.ts  Cartas y menciones recibidas
 │   ├── languages.ts     Idiomas
 │   └── navigation.ts    Ids de sección y enlaces del menú
 ├── components/
@@ -45,8 +46,8 @@ app/
 └── page.tsx         Orden de las secciones
 ```
 
-Las secciones que dependen de datos vacíos (experiencia, idiomas) **se ocultan
-solas**, junto con su enlace en el menú: el sitio nunca muestra un bloque a
+Las secciones que dependen de datos vacíos (experiencia, reconocimientos,
+idiomas) **se ocultan solas**, junto con su enlace en el menú: el sitio nunca muestra un bloque a
 medio llenar.
 
 ## Cómo actualizarlo
@@ -108,6 +109,31 @@ automáticamente:
 
 No hace falta ordenarlos: se agrupan por categoría y se muestran del más
 reciente al más antiguo.
+
+### Agregar un reconocimiento
+
+Cartas, menciones o premios de empresas y equipos. A diferencia de los
+certificados, acreditan el trabajo hecho, no la formación. Añadir un objeto en
+`app/data/recognitions.ts`:
+
+```ts
+{
+  slug: "empresa-2023",
+  organization: "Nombre de la empresa",
+  title: "Carta de reconocimiento",
+  issuedAt: "2023-12-19",           // formato YYYY-MM-DD
+  quote: "La frase destacada del documento, sin comillas",
+  description: "Por qué se otorgó, en una o dos frases.",  // opcional
+  signatories: [                    // opcional
+    { name: "Nombre de quien firma", role: "Cargo" },
+  ],
+  image: "/recognitions/empresa-2023.jpg",  // opcional, ver nota
+}
+```
+
+> La imagen es opcional **a propósito**: una carta puede incluir comentarios
+> internos que no conviene publicar. La tarjeta se sostiene con la cita y las
+> firmas; el escaneo solo se añade cuando todo su contenido es público.
 
 ### Actualizar un idioma
 
